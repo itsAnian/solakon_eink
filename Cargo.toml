@@ -24,10 +24,12 @@ esp-idf-svc = { git = "https://github.com/esp-rs/esp-idf-svc.git" }
 [dependencies]
 log = "0.4"
 esp-idf-svc = { version = "0.52.1", features = ["critical-section", "embassy-time-driver", "embassy-sync"] }
-# Remove `generic-queue-8` if you plan to use `embassy-time` WITH `embassy-executor`
 embassy-time = { version = "0.5", features = ["generic-queue-8"] }
 embedded-graphics = "0.8.2"
-epd-waveshare = "0.6.0"
+epd-waveshare = { git = "https://github.com/Marc55s/epd-waveshare" }
+tokio-modbus = { version = "0.17.0", default-features = false, features = ["tcp"] }
+anyhow = "1.0.100"
+embedded-svc = "0.28.1"
 
 [build-dependencies]
 embuild = "0.33"
