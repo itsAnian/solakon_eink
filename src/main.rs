@@ -20,8 +20,10 @@ use esp_idf_svc::hal::{
     },
 };
 use esp_idf_svc::log::EspLogger;
+use log::*;
 mod wifi;
 use crate::wifi::wifi_setup;
+use esp_idf_svc::wifi::WifiDeviceId;
 use std::net::SocketAddr;
 use std::time::Duration;
 use tokio_modbus::client::tcp::connect;
@@ -36,22 +38,6 @@ pub struct EInkDisplay {
     pub sdo: AnyIOPin<'static>,
     pub cs: Option<AnyIOPin<'static>>,
     pub sdi: Option<AnyIOPin<'static>>,
-}
-
-fn define_pins() -> EInkDisplay {
-    let peripherals = Peripherals::take().unwrap();
-    EInkDisplay {
-        spi: peripherals.spi2,
-
-        busy: PinDriver::input(peripherals.pins.gpio4, Pull::Down).unwrap(),
-        dc: PinDriver::output(peripherals.pins.gpio17).unwrap(),
-        rst: PinDriver::output(peripherals.pins.gpio16).unwrap(),
-
-        sclk: peripherals.pins.gpio18.into(),    // VSPI CLK
-        sdo: peripherals.pins.gpio23.into(),     // VSPI MOSI
-        cs: Some(peripherals.pins.gpio5.into()), // VSPI CS
-        sdi: None,
-    }
 }
 
 async fn read_modbus_data() {
@@ -87,10 +73,24 @@ fn main() -> anyhow::Result<()> {
     esp_idf_svc::log::EspLogger::initialize_default();
     esp_idf_svc::sys::link_patches();
 
-    let peripherals_wifi = Peripherals::take()?;
-    let _wifi = wifi::wifi_setup(peripherals_wifi.modem)?;
+    let peripherals = Peripherals::take()?;
 
-    let eink_display = define_pins();
+    let modem = peripherals.modem;
+    let spi2 = peripherals.spi2;
+    let pins = peripherals.pins;
+
+    // let _wifi = wifi::wifi_setup(modem)?;
+
+    let eink_display = EInkDisplay {
+        spi: spi2,
+        busy: PinDriver::input(pins.gpio4, Pull::Down).unwrap(),
+        dc: PinDriver::output(pins.gpio17).unwrap(),
+        rst: PinDriver::output(pins.gpio16).unwrap(),
+        sclk: pins.gpio18.into(),
+        sdo: pins.gpio23.into(),
+        cs: Some(pins.gpio5.into()),
+        sdi: None,
+    };
 
     let spi_config = DriverConfig::new();
     let spi_driver = SpiDriver::new(
@@ -141,7 +141,6 @@ fn main() -> anyhow::Result<()> {
 
     //display wake up
     // epd.wake_up(&mut spi_device, &mut ets).unwrap();
-    read_modbus_data();
     loop {
         FreeRtos::delay_ms(1000);
     }
