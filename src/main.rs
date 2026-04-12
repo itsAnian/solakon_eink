@@ -2,9 +2,8 @@ mod widget;
 use crate::widget::Widget;
 use dotenvy_macro::dotenv;
 use embedded_graphics::{
-    prelude::{Point, Primitive, Size},
-    primitives::{PrimitiveStyle, Rectangle},
-    Drawable,
+    mono_font::{ascii::FONT_7X13, ascii::FONT_9X15_BOLD},
+    prelude::{Point, Size},
 };
 use epd_waveshare::{
     color::Color,
@@ -124,15 +123,19 @@ fn main() -> anyhow::Result<()> {
             Widget::new(
                 1.0,
                 String::from("kWh"),
+                FONT_9X15_BOLD,
                 String::from("Generierter\nStrom"),
+                FONT_7X13,
                 Color::Black,
                 None,
                 None,
             ),
             Widget::new(
-                1.3,
+                1.1,
                 String::from("%"),
+                FONT_9X15_BOLD,
                 String::from("Ladezustand des\nSpeichers"),
+                FONT_7X13,
                 Color::Black,
                 None,
                 None,
@@ -140,17 +143,21 @@ fn main() -> anyhow::Result<()> {
         ],
         [
             Widget::new(
-                1.1,
+                2.0,
                 String::from("kWh"),
+                FONT_9X15_BOLD,
                 String::from("Ins Haus\neingespeist"),
+                FONT_7X13,
                 Color::Black,
                 None,
                 None,
             ),
             Widget::new(
-                2.3,
+                2.1,
                 String::from("kWh"),
+                FONT_9X15_BOLD,
                 String::from("Ins Stromnetz\neingespeist"),
+                FONT_7X13,
                 Color::Black,
                 None,
                 None,
