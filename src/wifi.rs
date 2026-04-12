@@ -1,12 +1,13 @@
 use core::convert::TryInto;
+use dotenvy_macro::dotenv;
 use esp_idf_svc::hal::modem::Modem;
 use esp_idf_svc::wifi::{AuthMethod, BlockingWifi, ClientConfiguration, Configuration, EspWifi};
 use esp_idf_svc::{eventloop::EspSystemEventLoop, nvs::EspDefaultNvsPartition};
 
 use log::*;
 
-const SSID: &str = "";
-const PASSWORD: &str = "";
+const SSID: &str = dotenv!("SSID");
+const PASSWORD: &str = dotenv!("PASSWORD");
 
 pub fn wifi_setup(modem: Modem<'static>) -> anyhow::Result<()> {
     let sys_loop = EspSystemEventLoop::take()?;

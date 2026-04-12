@@ -30,6 +30,7 @@ epd-waveshare = { git = "https://github.com/Marc55s/epd-waveshare" }
 tokio-modbus = { version = "0.17.0", default-features = false, features = ["tcp"] }
 anyhow = "1.0.100"
 embedded-svc = "0.28.1"
+dotenvy_macro = "0.15.7"
 
 [build-dependencies]
 embuild = "0.33"

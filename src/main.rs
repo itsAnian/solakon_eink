@@ -1,5 +1,6 @@
 mod widget;
 use crate::widget::Widget;
+use dotenvy_macro::dotenv;
 use embedded_graphics::{
     prelude::{Point, Primitive, Size},
     primitives::{PrimitiveStyle, Rectangle},
@@ -38,7 +39,8 @@ pub struct EInkDisplay {
 }
 
 async fn read_modbus_data() {
-    let socket_addr: SocketAddr = "".parse().unwrap();
+    let modbus_address = dotenv!("MODBUS_SERVER");
+    let socket_addr: SocketAddr = modbus_address.parse().unwrap();
     println!("Verbinde mit Modbus Server unter {}...", socket_addr);
 
     // 3. Asynchroner Verbindungsaufbau (.await blockiert nicht den Thread, sondern pausiert nur die Task)
