@@ -1,5 +1,6 @@
-/.vscode
-/.embuild
-/target
-/Cargo.lock
-/.direnv
+.vscode
+.embuild
+target
+Cargo.lock
+.direnv
+.env

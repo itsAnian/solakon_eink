@@ -1,8 +1,8 @@
+mod widget;
+use crate::widget::Widget;
 use embedded_graphics::{
-    mono_font::{ascii::FONT_6X10, iso_8859_1::FONT_6X13, MonoTextStyle},
     prelude::{Point, Primitive, Size},
     primitives::{PrimitiveStyle, Rectangle},
-    text::Text,
     Drawable,
 };
 use epd_waveshare::{
@@ -11,19 +11,16 @@ use epd_waveshare::{
     prelude::{DisplayRotation, WaveshareDisplay},
 };
 use esp_idf_svc::hal::{
-    delay::{Delay, Ets, FreeRtos},
-    gpio::{AnyIOPin, AnyInputPin, Input, Output, PinDriver, Pull},
+    delay::{Ets, FreeRtos},
+    gpio::{AnyIOPin, Input, Output, PinDriver, Pull},
     peripherals::Peripherals,
     spi::{
         config::{Config, DriverConfig},
         SpiDeviceDriver, SpiDriver, SPI2,
     },
 };
-use esp_idf_svc::log::EspLogger;
-use log::*;
 mod wifi;
 use crate::wifi::wifi_setup;
-use esp_idf_svc::wifi::WifiDeviceId;
 use std::net::SocketAddr;
 use std::time::Duration;
 use tokio_modbus::client::tcp::connect;
@@ -117,17 +114,90 @@ fn main() -> anyhow::Result<()> {
     .unwrap();
 
     let mut display = Display2in13::default();
-    display.set_rotation(DisplayRotation::Rotate270);
+    display.set_rotation(DisplayRotation::Rotate90);
     epd.clear_frame(&mut spi_device, &mut ets).unwrap();
 
-    //draw white
-    let _ = Rectangle::new(Point::new(0, 0), Size::new(250, 130))
-        .into_styled(PrimitiveStyle::with_fill(Color::White))
-        .draw(&mut display);
+    let mut widgets: [[Widget; 4]; 2] = [
+        [
+            Widget::new(
+                1.0,
+                String::from("kWh"),
+                String::from("Generiert"),
+                Color::Black,
+                None,
+                None,
+            ),
+            Widget::new(
+                1.1,
+                String::from("kWh"),
+                String::from("Verbrauch"),
+                Color::Black,
+                None,
+                None,
+            ),
+            Widget::new(
+                1.2,
+                String::from("kWh"),
+                String::from("aus Akku"),
+                Color::Black,
+                None,
+                None,
+            ),
+            Widget::new(
+                1.3,
+                String::from("%"),
+                String::from("Speicher"),
+                Color::Black,
+                None,
+                None,
+            ),
+        ],
+        [
+            Widget::new(
+                2.0,
+                String::from("Watt"),
+                String::from("Solar"),
+                Color::Black,
+                None,
+                None,
+            ),
+            Widget::new(
+                2.1,
+                String::from("Watt"),
+                String::from("Verbrauch"),
+                Color::Black,
+                None,
+                None,
+            ),
+            Widget::new(
+                2.2,
+                String::from("Watt"),
+                String::from("aus Akku"),
+                Color::Black,
+                None,
+                None,
+            ),
+            Widget::new(
+                2.3,
+                String::from("kWh"),
+                String::from("Abgegeben"),
+                Color::Black,
+                None,
+                None,
+            ),
+        ],
+    ];
 
-    //draw text
-    let style = MonoTextStyle::new(&FONT_6X13, Color::Black);
-    let _ = Text::new("Hello World", Point::new(0, 50), style).draw(&mut display);
+    let cell_width = 250 / 4;
+    let cell_height = 122 / 2;
+
+    for i in 0..widgets.len() {
+        for ii in 0..widgets[i].len() {
+            widgets[i][ii].set_point(Point::new(cell_width * ii as i32, cell_height * i as i32));
+            widgets[i][ii].set_size(Size::new(cell_width as u32, cell_height as u32));
+            widgets[i][ii].draw_widget(&mut display);
+        }
+    }
 
     //load into display ram
     epd.update_frame(&mut spi_device, display.buffer(), &mut ets)
