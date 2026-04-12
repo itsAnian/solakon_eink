@@ -2,7 +2,7 @@ use epd_waveshare::{color::Color, epd2in13_v2::Display2in13};
 use log::*;
 
 use embedded_graphics::{
-    mono_font::{ascii::FONT_6X10, MonoTextStyle},
+    mono_font::{ascii::FONT_7X13, ascii::FONT_9X15_BOLD, MonoTextStyle},
     prelude::{Point, Primitive, Size},
     primitives::{PrimitiveStyle, Rectangle},
     text::Text,
@@ -73,15 +73,15 @@ impl Widget {
     fn draw_value_unit(&self, display: &mut Display2in13) {
         let point = self.point.expect("Error: Point did not get set!");
 
-        let style = MonoTextStyle::new(&FONT_6X10, self.color);
+        let style = MonoTextStyle::new(&FONT_9X15_BOLD, self.color);
         let text = format!("{} {}", self.value, self.unit);
-        let _ = Text::new(&text, point - Point::new(-5, -10), style).draw(display);
+        let _ = Text::new(&text, point - Point::new(-10, -15), style).draw(display);
     }
 
     fn draw_text(&self, display: &mut Display2in13) {
         let point = self.point.expect("Error: Point did not get set!");
 
-        let style = MonoTextStyle::new(&FONT_6X10, self.color);
-        let _ = Text::new(&self.text, point - Point::new(-5, -25), style).draw(display);
+        let style = MonoTextStyle::new(&FONT_7X13, self.color);
+        let _ = Text::new(&self.text, point - Point::new(-10, -30), style).draw(display);
     }
 }

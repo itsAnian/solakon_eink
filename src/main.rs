@@ -119,28 +119,12 @@ fn main() -> anyhow::Result<()> {
     display.set_rotation(DisplayRotation::Rotate90);
     epd.clear_frame(&mut spi_device, &mut ets).unwrap();
 
-    let mut widgets: [[Widget; 4]; 2] = [
+    let mut widgets: [[Widget; 2]; 2] = [
         [
             Widget::new(
                 1.0,
                 String::from("kWh"),
-                String::from("Generiert"),
-                Color::Black,
-                None,
-                None,
-            ),
-            Widget::new(
-                1.1,
-                String::from("kWh"),
-                String::from("Verbrauch"),
-                Color::Black,
-                None,
-                None,
-            ),
-            Widget::new(
-                1.2,
-                String::from("kWh"),
-                String::from("aus Akku"),
+                String::from("Generierter\nStrom"),
                 Color::Black,
                 None,
                 None,
@@ -148,7 +132,7 @@ fn main() -> anyhow::Result<()> {
             Widget::new(
                 1.3,
                 String::from("%"),
-                String::from("Speicher"),
+                String::from("Ladezustand des\nSpeichers"),
                 Color::Black,
                 None,
                 None,
@@ -156,25 +140,9 @@ fn main() -> anyhow::Result<()> {
         ],
         [
             Widget::new(
-                2.0,
-                String::from("Watt"),
-                String::from("Solar"),
-                Color::Black,
-                None,
-                None,
-            ),
-            Widget::new(
-                2.1,
-                String::from("Watt"),
-                String::from("Verbrauch"),
-                Color::Black,
-                None,
-                None,
-            ),
-            Widget::new(
-                2.2,
-                String::from("Watt"),
-                String::from("aus Akku"),
+                1.1,
+                String::from("kWh"),
+                String::from("Ins Haus\neingespeist"),
                 Color::Black,
                 None,
                 None,
@@ -182,7 +150,7 @@ fn main() -> anyhow::Result<()> {
             Widget::new(
                 2.3,
                 String::from("kWh"),
-                String::from("Abgegeben"),
+                String::from("Ins Stromnetz\neingespeist"),
                 Color::Black,
                 None,
                 None,
@@ -190,7 +158,7 @@ fn main() -> anyhow::Result<()> {
         ],
     ];
 
-    let cell_width = 250 / 4;
+    let cell_width = 250 / 2;
     let cell_height = 122 / 2;
 
     for i in 0..widgets.len() {
