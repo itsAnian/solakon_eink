@@ -34,6 +34,16 @@ fn connect_wifi(wifi: &mut BlockingWifi<EspWifi<'static>>) -> anyhow::Result<()>
 
     wifi.start()?;
     info!("Wifi started");
+    let networks = wifi.scan()?;
+
+    info!("Found {} networks:", networks.len());
+
+    for ap in networks {
+        info!(
+            "SSID: {:32} | Channel: {:2} | RSSI: {:4} dBm | Auth: {:?}",
+            ap.ssid, ap.channel, ap.signal_strength, ap.auth_method
+        );
+    }
 
     wifi.connect()?;
     info!("Wifi connected");
