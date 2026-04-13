@@ -118,25 +118,35 @@ fn main() -> anyhow::Result<()> {
     display.set_rotation(DisplayRotation::Rotate90);
     epd.clear_frame(&mut spi_device, &mut ets).unwrap();
 
+    let font_9x15_bold = FONT_9X15_BOLD;
+    let font_7x13 = FONT_7X13;
+    let offset_value_unit = Point::new(-10, -15);
+    let offset_text = Point::new(-10, -15);
+    let text_color = Color::Black;
+
     let mut widgets: [[Widget; 2]; 2] = [
         [
             Widget::new(
                 1.0,
                 String::from("kWh"),
-                FONT_9X15_BOLD,
+                font_9x15_bold,
+                offset_value_unit,
                 String::from("Generierter\nStrom"),
-                FONT_7X13,
-                Color::Black,
+                font_7x13,
+                offset_text,
+                text_color,
                 None,
                 None,
             ),
             Widget::new(
                 1.1,
                 String::from("%"),
-                FONT_9X15_BOLD,
+                font_9x15_bold,
+                offset_value_unit,
                 String::from("Ladezustand des\nSpeichers"),
-                FONT_7X13,
-                Color::Black,
+                font_7x13,
+                offset_text,
+                text_color,
                 None,
                 None,
             ),
@@ -145,20 +155,24 @@ fn main() -> anyhow::Result<()> {
             Widget::new(
                 2.0,
                 String::from("kWh"),
-                FONT_9X15_BOLD,
+                font_9x15_bold,
+                offset_value_unit,
                 String::from("Ins Haus\neingespeist"),
-                FONT_7X13,
-                Color::Black,
+                font_7x13,
+                offset_text,
+                text_color,
                 None,
                 None,
             ),
             Widget::new(
                 2.1,
                 String::from("kWh"),
-                FONT_9X15_BOLD,
+                font_9x15_bold,
+                offset_value_unit,
                 String::from("Ins Stromnetz\neingespeist"),
-                FONT_7X13,
-                Color::Black,
+                font_7x13,
+                offset_text,
+                text_color,
                 None,
                 None,
             ),

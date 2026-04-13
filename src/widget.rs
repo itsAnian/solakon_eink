@@ -13,8 +13,10 @@ pub struct Widget {
     pub value: f64,
     pub unit: String,
     pub font_value_unit: MonoFont<'static>,
+    pub offset_value_unit: Point,
     pub text: String,
     pub font_text: MonoFont<'static>,
+    pub offset_text: Point,
     pub color: Color,
     pub size: Option<Size>,
     pub point: Option<Point>,
@@ -25,8 +27,10 @@ impl Widget {
         value: f64,
         unit: String,
         font_value_unit: MonoFont<'static>,
+        offset_value_unit: Point,
         text: String,
         font_text: MonoFont<'static>,
+        offset_text: Point,
         color: Color,
         size: Option<Size>,
         point: Option<Point>,
@@ -35,8 +39,10 @@ impl Widget {
             value,
             unit,
             font_value_unit,
+            offset_value_unit,
             text,
             font_text,
+            offset_text,
             color,
             size,
             point,
@@ -49,6 +55,10 @@ impl Widget {
 
     pub fn set_size(&mut self, size: Size) {
         self.size = Some(size);
+    }
+
+    pub fn set_value(&mut self, value: f64) {
+        self.value = value;
     }
 
     pub fn draw_widget(&self, display: &mut Display2in13) {
@@ -81,13 +91,15 @@ impl Widget {
 
         let style = MonoTextStyle::new(&self.font_value_unit, self.color);
         let text = format!("{} {}", self.value, self.unit);
-        let _ = Text::new(&text, point - Point::new(-10, -15), style).draw(display);
+        //TODO: make the offset variable
+        let _ = Text::new(&text, point - self.offset_value_unit, style).draw(display);
     }
 
     fn draw_text(&self, display: &mut Display2in13) {
         let point = self.point.expect("Error: Point did not get set!");
 
         let style = MonoTextStyle::new(&self.font_text, self.color);
-        let _ = Text::new(&self.text, point - Point::new(-10, -30), style).draw(display);
+        //TODO: make the offset variable
+        let _ = Text::new(&self.text, point - self.offset_text, style).draw(display);
     }
 }
