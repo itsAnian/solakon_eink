@@ -1,104 +1,117 @@
 #pragma once
 
-#include <Arduino.h>
-#include <ESP8266WiFi.h>
 #include "config.h"
+#include <Arduino.h>
+#include <ModbusIP_ESP8266.h>
 
 struct ModbusData {
-    float generatedKwh = 0.0f;
-    float socPercent   = 0.0f;
-    float houseKwh     = 0.0f;
-    float gridKwh      = 0.0f;
+    float generatedKwh = 0.0f; // 39603+39604
+    float houseKwh = 0.0f; // 39615+39616
+    float socKwh = 0.0f; // 39631+39632
+    float batteryPercent = 0.0f; // 37632 / 37635
 };
 
-// Builds a Modbus TCP Read Holding Registers request (function code 0x03).
-// Returns number of bytes written into `buf`.
-static int buildReadHoldingRegs(uint8_t* buf, uint16_t transactionId,
-                                  uint8_t unitId, uint16_t startReg, uint16_t count) {
-    buf[0] = (transactionId >> 8) & 0xFF; // Transaction ID high
-    buf[1] =  transactionId       & 0xFF; // Transaction ID low
-    buf[2] = 0x00;                         // Protocol ID high (always 0)
-    buf[3] = 0x00;                         // Protocol ID low  (always 0)
-    buf[4] = 0x00;                         // Length high
-    buf[5] = 0x06;                         // Length low  (6 bytes follow)
-    buf[6] = unitId;                       // Unit identifier
-    buf[7] = 0x03;                         // Function code: Read Holding Registers
-    buf[8] = (startReg >> 8) & 0xFF;      // Start address high
-    buf[9] =  startReg       & 0xFF;      // Start address low
-    buf[10] = (count >> 8) & 0xFF;         // Quantity high
-    buf[11] =  count       & 0xFF;         // Quantity low
-    return 12;
-}
+static ModbusIP _mb;
+static bool _mbInitialized = false;
 
-// Reads `count` holding registers starting at `startReg` into `regs`.
-// Returns true on success.
-static bool readHoldingRegisters(WiFiClient& client, uint16_t startReg,
-                                   uint16_t count, uint16_t* regs) {
-    uint8_t request[12];
-    static uint16_t txId = 0;
-    int len = buildReadHoldingRegs(request, ++txId, MODBUS_UNIT_ID, startReg, count);
-
-    if (client.write(request, len) != (size_t)len) {
-        Serial.println("Modbus: write failed");
-        return false;
-    }
-
-    // Wait for response (max 2 s)
+static bool modbusWait(uint16_t tid, unsigned long timeoutMs = 3000)
+{
     unsigned long t = millis();
-    while (client.available() < 9 && millis() - t < 2000) delay(10);
-
-    if (client.available() < 9) {
-        Serial.println("Modbus: response timeout");
-        return false;
-    }
-
-    uint8_t resp[256];
-    int received = client.read(resp, sizeof(resp));
-
-    // Minimal validation
-    if (received < 9 || resp[7] != 0x03) {
-        Serial.printf("Modbus: unexpected response (fc=0x%02X)\n", resp[7]);
-        return false;
-    }
-
-    uint8_t byteCount = resp[8];
-    if (received < 9 + byteCount || byteCount < count * 2) {
-        Serial.println("Modbus: short data");
-        return false;
-    }
-
-    for (uint16_t i = 0; i < count; i++) {
-        regs[i] = ((uint16_t)resp[9 + i * 2] << 8) | resp[10 + i * 2];
+    while (_mb.isTransaction(tid)) {
+        _mb.task();
+        delay(10);
+        if (millis() - t > timeoutMs)
+            return false;
     }
     return true;
 }
 
-// Top-level function called from main.
-// Adjust register addresses and scaling to match your inverter/meter.
-inline bool readModbusData(ModbusData& out) {
-    WiFiClient client;
+inline bool readModbusData(ModbusData& out)
+{
+    if (!_mbInitialized) {
+        _mb.client();
+        _mbInitialized = true;
+    }
 
-    if (!client.connect(MODBUS_SERVER_IP, MODBUS_SERVER_PORT)) {
-        Serial.println("Modbus: connection failed");
+    IPAddress serverIP;
+    if (!serverIP.fromString(MODBUS_SERVER_IP)) {
+        Serial.println("Modbus: invalid IP");
         return false;
     }
 
-    const uint16_t START_REG = 0x0000;
-    const uint16_t REG_COUNT = 5;
-    uint16_t regs[REG_COUNT] = {0};
+    if (!_mb.isConnected(serverIP)) {
+        Serial.println("Modbus: connecting...");
+        if (!_mb.connect(serverIP, MODBUS_SERVER_PORT)) {
+            Serial.println("Modbus: connection failed");
+            return false;
+        }
+        // Give the connection time to establish
+        unsigned long t = millis();
+        while (!_mb.isConnected(serverIP) && millis() - t < 3000) {
+            _mb.task();
+            delay(10);
+        }
+        if (!_mb.isConnected(serverIP)) {
+            Serial.println("Modbus: could not establish connection");
+            return false;
+        }
+        Serial.println("Modbus: connected");
+    }
 
-    bool ok = readHoldingRegisters(client, START_REG, REG_COUNT, regs);
-    client.stop();
+    // Buffers — must stay alive until transaction completes
+    uint16_t buf39603[2] = { 0 };
+    uint16_t buf39615[2] = { 0 };
+    uint16_t buf39631[2] = { 0 };
+    uint16_t reg37632 = 0;
+    uint16_t reg37635 = 0;
 
-    if (!ok) return false;
+    uint16_t tid;
 
-    // ── Adapt these scaling factors to your device's register map ────────────
-    // Example: value = raw register / 10.0  (0.1 kWh resolution)
-    out.generatedKwh = regs[0] / 10.0f;
-    out.socPercent   = regs[1] / 10.0f;
-    out.houseKwh     = regs[2] / 10.0f;
-    out.gridKwh      = regs[3] / 10.0f;
-    // regs[4] spare / future use
+    tid = _mb.readHreg(serverIP, 39603, buf39603, 2);
+    if (!modbusWait(tid)) {
+        Serial.println("Modbus: timeout @ 39603");
+        return false;
+    }
+    Serial.printf("  39603: [0]=%u [1]=%u\n", buf39603[0], buf39603[1]);
+
+    tid = _mb.readHreg(serverIP, 39615, buf39615, 2);
+    if (!modbusWait(tid)) {
+        Serial.println("Modbus: timeout @ 39615");
+        return false;
+    }
+    Serial.printf("  39615: [0]=%u [1]=%u\n", buf39615[0], buf39615[1]);
+
+    tid = _mb.readHreg(serverIP, 39631, buf39631, 2);
+    if (!modbusWait(tid)) {
+        Serial.println("Modbus: timeout @ 39631");
+        return false;
+    }
+    Serial.printf("  39631: [0]=%u [1]=%u\n", buf39631[0], buf39631[1]);
+
+    tid = _mb.readHreg(serverIP, 37632, &reg37632, 1);
+    if (!modbusWait(tid)) {
+        Serial.println("Modbus: timeout @ 37632");
+        return false;
+    }
+    Serial.printf("  37632: %u\n", reg37632);
+
+    tid = _mb.readHreg(serverIP, 37635, &reg37635, 1);
+    if (!modbusWait(tid)) {
+        Serial.println("Modbus: timeout @ 37635");
+        return false;
+    }
+    Serial.printf("  37635: %u\n", reg37635);
+
+    out.generatedKwh = ((uint32_t)buf39603[0] << 16 | buf39603[1]) / 100.0f;
+    out.houseKwh = ((uint32_t)buf39615[0] << 16 | buf39615[1]) / 100.0f;
+    out.socKwh = ((uint32_t)buf39631[0] << 16 | buf39631[1]) / 100.0f;
+
+    float remainWh = reg37632 * 0.1f;
+    float designWh = reg37635 * 0.1f;
+    out.batteryPercent = (designWh > 0.0f) ? (remainWh / designWh) * 100.0f : 0.0f;
+
+    Serial.printf("Generated: %.2f kWh | House: %.2f kWh | SOC: %.2f kWh | Battery: %.1f%%\n",
+        out.generatedKwh, out.houseKwh, out.socKwh, out.batteryPercent);
 
     return true;
 }

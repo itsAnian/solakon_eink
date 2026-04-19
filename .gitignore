@@ -7,3 +7,5 @@ Cargo.lock
 .pio
 src/config.h
 tmp
+.cache/
+compile_commands.json
