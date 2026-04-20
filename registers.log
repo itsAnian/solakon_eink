@@ -1,0 +1,371 @@
+Connecting to 192.168.X.X:502 slave=1
+18:15 Uhr
+
+Connected.
+
+Address    Raw Value    Name
+----------------------------------------------------------------------
+30000      19793        Model name (STR, 16 regs) <-- NON-ZERO
+30016      13131        SN (STR, 16 regs) <-- NON-ZERO
+30032      0            MFG ID (STR, 16 regs)
+36001      539          Master Version (U16) <-- NON-ZERO
+36002      788          Slave Version (U16) <-- NON-ZERO
+36003      788          Manager Version (U16) <-- NON-ZERO
+36100      0            Meter1 SN (STR, 16 regs)
+36116      0            Meter1 MFG ID (STR, 16 regs)
+36132      0            Meter1 TYPE (STR, 16 regs)
+36148      0            Meter1 Version (STR)
+36200      0            Meter2 SN (STR, 16 regs)
+36216      0            Meter2 MFG ID (STR, 16 regs)
+36232      0            Meter2 TYPE (STR, 16 regs)
+36248      0            Meter2 Version (STR)
+37002      1            BMS1 Connect State (U16) <-- NON-ZERO
+37003      267          BMS1 Master version (U16) <-- NON-ZERO
+37004      0            BMS1 Main Control (U16)
+37005      13131        BMS1 Main SN (STR, 16 regs) <-- NON-ZERO
+37032      1            BMS1 amount of slaves (U16) <-- NON-ZERO
+37033      267          BMS1 Slave 1 version (U16) <-- NON-ZERO
+37034      0            BMS1 Slave 2 version (U16)
+37097      13131        BMS1 1-SN (STR, 16 regs) <-- NON-ZERO
+37113      0            BMS1 2-SN (STR, 16 regs)
+37609      366          BMS1 Voltage (V, x10) <-- NON-ZERO
+37610      9            BMS1 Current (A, x10) <-- NON-ZERO
+37611      438          BMS1 Ambient Temp (°C, x10) <-- NON-ZERO
+37612      94           BMS1 SoC (%) <-- NON-ZERO
+37617      307          BMS1 Max Temp (°C, x10) <-- NON-ZERO
+37618      292          BMS1 Min Temp (°C, x10) <-- NON-ZERO
+37619      3325         BMS1 Max Cell Voltage (mV) <-- NON-ZERO
+37620      3317         BMS1 Min Cell Voltage (mV) <-- NON-ZERO
+37624      100          BMS1 SOH (%) <-- NON-ZERO
+37626      0            BMS1 Fault1 (Bitfield16)
+37627      0            BMS1 Fault2 (Bitfield16)
+37628      0            BMS1 Fault3 (Bitfield16)
+37629      0            BMS1 Fault4 (Bitfield16)
+37630      0            BMS1 Fault5 (Bitfield16)
+37631      0            BMS1 Fault6 (Bitfield16)
+37632      211          BMS1 Remain Energy (Wh, x0.1) <-- NON-ZERO
+37633      566          BMS1 FCC Capacity (Ah, x10) <-- NON-ZERO
+37634      0            reserve
+37635      211          BMS1 Design Energy (Wh, x0.1) <-- NON-ZERO
+37636      0            BMS1 Force to Change battery Flag
+37700      0            BMS2 connect state
+37701      0            BMS2 Master version
+37702      0            BMS2 Main control
+37703      0            BMS2 Main SN (STR, 16 regs)
+37730      0            BMS2 amount of slaves
+37731      0            BMS2 Slave 1 version
+37732      0            BMS2 Slave 2 version
+37795      0            BMS2 1-SN (STR, 16 regs)
+37811      0            BMS2 2-SN (STR, 16 regs)
+38307      0            BMS2 Voltage (V, x10)
+38308      0            BMS2 Current (A, x10)
+38309      0            BMS2 Ambient Temp (°C, x10)
+38310      0            BMS2 SoC (%)
+38315      0            BMS2 Max Temp (°C, x10)
+38316      0            BMS2 Min Temp (°C, x10)
+38317      0            BMS2 Max Cell Voltage (mV)
+38318      0            BMS2 Min Cell Voltage (mV)
+38322      0            BMS2 SOH (%)
+38324      0            BMS2 Fault1
+38325      0            BMS2 Fault2
+38326      0            BMS2 Fault3
+38327      0            BMS2 Fault4
+38328      0            BMS2 Fault5
+38329      0            BMS2 Fault6
+38330      0            BMS2 Remain Energy (Wh, x0.1)
+38331      0            BMS2 FCC Capacity (Ah, x10)
+38332      0            reserve
+38333      0            BMS2 Design Energy (Wh, x0.1)
+38334      0            BMS2 Force to Change battery Flag
+38801      1            Meter1/CT1 Connect State <-- NON-ZERO
+38802      0            Meter1/CT1 R Phase Voltage (I32)
+38804      0            Meter1/CT1 S Phase Voltage (I32)
+38806      0            Meter1/CT1 T Phase Voltage (I32)
+38808      0            Meter1/CT1 R Phase Current (I32)
+38810      0            Meter1/CT1 S Phase Current (I32)
+38812      0            Meter1/CT1 T Phase Current (I32)
+38814      0            Meter1/CT1 Combined Active Power (I32)
+38816      0            Meter1/CT1 R Phase Active Power (I32)
+38818      0            Meter1/CT1 S Phase Active Power (I32)
+38820      0            Meter1/CT1 T Phase Active Power (I32)
+38822      0            Meter1/CT1 Combined Reactive Power (I32)
+38824      0            Meter1/CT1 R Phase Reactive Power (I32)
+38826      0            Meter1/CT1 S Phase Reactive Power (I32)
+38828      0            Meter1/CT1 T Phase Reactive Power (I32)
+38830      0            Meter1/CT1 Combined Apparent Power (I32)
+38832      0            Meter1/CT1 R Phase Apparent Power (I32)
+38834      0            Meter1/CT1 S Phase Apparent Power (I32)
+38836      0            Meter1/CT1 T Phase Apparent Power (I32)
+38838      0            Meter1/CT1 Combined Power Factor (I32)
+38840      0            Meter1/CT1 R Phase Power Factor (I32)
+38842      0            Meter1/CT1 S Phase Power Factor (I32)
+38844      0            Meter1/CT1 T Phase Power Factor (I32)
+38846      0            Meter1/CT1 Freq (I32)
+38901      0            Meter2/CT2 Connect State
+38902      0            Meter2/CT2 R Phase Voltage (I32)
+38904      0            Meter2/CT2 S Phase Voltage (I32)
+38906      0            Meter2/CT2 T Phase Voltage (I32)
+38908      0            Meter2/CT2 R Phase Current (I32)
+38910      0            Meter2/CT2 S Phase Current (I32)
+38912      0            Meter2/CT2 T Phase Current (I32)
+38914      0            Meter2/CT2 Combined Active Power (I32)
+38916      0            Meter2/CT2 R Phase Active Power (I32)
+38918      0            Meter2/CT2 S Phase Active Power (I32)
+38920      0            Meter2/CT2 T Phase Active Power (I32)
+38922      0            Meter2/CT2 Combined Reactive Power (I32)
+38924      0            Meter2/CT2 R Phase Reactive Power (I32)
+38926      0            Meter2/CT2 S Phase Reactive Power (I32)
+38928      0            Meter2/CT2 T Phase Reactive Power (I32)
+38930      0            Meter2/CT2 Combined Apparent Power (I32)
+38932      0            Meter2/CT2 R Phase Apparent Power (I32)
+38934      0            Meter2/CT2 S Phase Apparent Power (I32)
+38936      0            Meter2/CT2 T Phase Apparent Power (I32)
+38938      0            Meter2/CT2 Combined Power Factor (I32)
+38940      0            Meter2/CT2 R Phase Power Factor (I32)
+38942      0            Meter2/CT2 S Phase Power Factor (I32)
+38944      0            Meter2/CT2 T Phase Power Factor (I32)
+38946      0            Meter2/CT2 Freq (I32)
+39000      0            Protocol version (U32)
+39002      19793        Model name (STR, 16 regs) <-- NON-ZERO
+39018      13131        SN (STR, 16 regs) <-- NON-ZERO
+39034      0            PN (STR, 16 regs)
+39050      0            Model ID
+39051      0            Number of strings
+39052      2            Number of MPPTS <-- NON-ZERO
+39053      0            Rated power (Pn, I32)
+39055      0            Maximum active power (Pmax, I32)
+39057      0            Maximum apparent value (Smax, I32)
+39059      0            Maximum reactive power fed into grid (Qmax, I32)
+39061      0            Maximum reactive power absorbed from grid (Qmax, I32)
+39063      4            Status 1 (Bitfield16) <-- NON-ZERO
+39064      3            reserve <-- NON-ZERO
+39065      0            Status 3 (Bitfield32)
+39067      0            Alarm 1 (Bitfield16)
+39068      0            Alarm 2 (Bitfield16)
+39069      0            Alarm 3 (Bitfield16)
+39070      361          PV1 voltage <-- NON-ZERO
+39071      150          PV1 current <-- NON-ZERO
+39072      359          PV2 voltage <-- NON-ZERO
+39073      150          PV2 current <-- NON-ZERO
+39074      359          PV3 voltage <-- NON-ZERO
+39075      150          PV3 current <-- NON-ZERO
+39076      362          PV4 voltage <-- NON-ZERO
+39077      150          PV4 current <-- NON-ZERO
+39118      0            Total PV input power (I32)
+39123      0            Grid R phase voltage
+39124      0            Grid S-phase voltage
+39125      0            Grid T-phase voltage
+39126      0            Inverter R phase current (I32)
+39128      0            Inverter S phase current (I32)
+39130      0            Inverter T phase current (I32)
+39134      0            Active power (I32, kW)
+39136      0            Reactive power (I32, kVar)
+39138      0            power factor
+39139      5000         Grid frequency <-- NON-ZERO
+39141      454          internal temperature <-- NON-ZERO
+39149      0            Cumulative power generation (U32, kWh)
+39151      0            Power generation on the day (U32, kWh)
+39162      65535        [Energy storage module 1] Charge and discharge power (I32, W) <-- NON-ZERO
+39168      65535        [Meter collection] Active power (I32, W) <-- NON-ZERO
+39201      0            EPS R Phase Voltage
+39202      0            EPS S Phase Voltage
+39203      0            EPS T Phase Voltage
+39204      0            EPS R Phase Current (I32)
+39206      0            EPS S Phase Current (I32)
+39208      0            EPS T Phase Current (I32)
+39210      0            EPS R Phase Power (I32)
+39212      0            EPS S Phase Power (I32)
+39214      0            EPS T Phase Power (I32)
+39216      0            EPS Combined Power (I32)
+39218      0            EPS Frequency
+39219      0            Load R Phase Power (I32)
+39221      0            Load S Phase Power (I32)
+39223      0            Load T Phase Power (I32)
+39225      0            Load Combined Power (I32)
+39227      366          Battery 1 Voltage <-- NON-ZERO
+39228      0            Battery 1 Current (I32)
+39230      65535        Battery 1 Power (I32) <-- NON-ZERO
+39232      0            Battery 2 Voltage
+39233      0            Battery 2 Current (I32)
+39235      0            Battery 2 Power (I32)
+39237      65535        Battery Combined Power (I32) <-- NON-ZERO
+39248      0            INV R Phase Active Power (I32)
+39250      0            INV S Phase Active Power (I32)
+39252      0            INV T Phase Active Power (I32)
+39256      0            INV R Phase Reactive Power (I32)
+39258      0            INV S Phase Reactive Power (I32)
+39260      0            INV T Phase Reactive Power (I32)
+39264      0            INV R Phase Apparent Power (I32)
+39266      0            INV S Phase Apparent Power (I32)
+39268      0            INV T Phase Apparent Power (I32)
+39270      0            INV Combined Apparent Power (I32)
+39272      5000         INV Frequency R <-- NON-ZERO
+39273      0            INV Frequency S
+39274      0            INV Frequency T
+39275      0            Available Import Power (I32)
+39277      0            Available Export Power (I32)
+39279      0            PV1 Power (I32)
+39281      0            PV2 Power (I32)
+39283      0            PV3 Power (I32)
+39285      0            PV4 Power (I32)
+39327      365          MPPT1 Voltage <-- NON-ZERO
+39328      30           MPPT1 Current <-- NON-ZERO
+39329      0            MPPT1 Power (I32)
+39331      365          MPPT2 Voltage <-- NON-ZERO
+39332      29           MPPT2 Current <-- NON-ZERO
+39333      0            MPPT2 Power (I32)
+39335      0            MPPT3 Voltage
+39336      0            MPPT3 Current
+39337      0            MPPT3 Power (I32)
+39601      0            PV total power (U32, kWh)
+39603      0            Total PV power today (U32, kWh)
+39605      0            Total charging capacity (U32, kWh)
+39607      0            Today's total charging capacity (U32, kWh)
+39609      0            Total discharge power (U32, kWh)
+39611      0            Today's total discharge power (U32, kWh)
+39613      0            Total power of feeder network (U32, kWh)
+39615      0            Today's total feeder power (U32, kWh)
+39617      0            Total power taken (U32, kWh)
+39619      0            Today's total electricity consumption (U32, kWh)
+39621      0            Output total power (U32, kWh)
+39623      0            Total power output today (U32, kWh)
+39625      0            Enter total power (U32, kWh)
+39627      0            Enter total power today (U32, kWh)
+39629      0            Total load power (U32, kWh)
+39631      0            Total load power today (U32, kWh)
+45002      ERROR        Factory Reset
+45003      ERROR        Battery power active
+45005      0            Battery power shut-dowm
+45006      0            Battery power ON/OFF
+45007      0            Battery Connect Enable
+46001      0            Remote Control (Bitfield16)
+46002      0            Remote Timeout Set (S)
+46003      0            Remote Control Active Power Command (I32, W)
+46005      0            Remote Control Reactive Power Command (I32, Var)
+46007      0            Remote Timeout Countdown (S)
+46018      0            Pwr_limit Bat_Up (I32)
+46020      0            Pwr_limit Bat_Dn (I32)
+46501      0            Import Power Limit (I32, W)
+46503      0            Threshold SOC * (%)
+46504      0            Export Peak Limit (I32, W)
+46506      0            ChrinLowlm port*
+46507      0            ChrinLowTimel-StartHour*
+46508      0            ChrinLowTimel-StartMinute *
+46509      0            ChrinLowTimel-EndHour*
+46510      0            ChrinLowTimel-EndMinute *
+46511      0            ChrinLowTime2-StartHour*
+46512      0            ChrinLowTime2-StartMinute
+46513      0            ChrinLowTime2 - EndHour*
+46514      0            ChrinLowTime2- EndMinute
+46607      400          Battery maximum charging current * (I16, A) <-- NON-ZERO
+46608      400          Battery maximum discharge current * (I16, A) <-- NON-ZERO
+46609      10           Minimum SoC * (%) <-- NON-ZERO
+46610      100          Maximum SoC * (%) <-- NON-ZERO
+46611      10           Minimum SoC OnGrid (%) <-- NON-ZERO
+46612      1            EPS Frequency Select * <-- NON-ZERO
+46613      0            EPS Oput*
+46614      0            Balance Load *
+46615      0            Balance Logic First
+46616      0            Export Power Limit (I32)
+46618      400          Import Current Limit (I16) <-- NON-ZERO
+46619      400          Export Current Limit (I16) <-- NON-ZERO
+49000      0            system time (U32)
+49005      0            None Power compensation (PF) (I16)
+49006      0            None Power compensation (Q/S) (I16)
+49007      0            Active power percentage derating (I16, %)
+49077      0            Power on
+49078      0            Shut down
+49079      7            Grid standard code <-- NON-ZERO
+49136      0            Grid point power limit (I32)
+49203      7            Work mode <-- NON-ZERO
+49206      0            DRM
+49207      0            Meter1/CT1
+49208      0            Meter2/CT2
+49209      0            BUZZER
+49210      0            MPPT Switch
+49211      0            Relay1 Switch
+49212      0            Relay2 Switch
+49221      0            Brightness Level (%)
+49222      2000         Year <-- NON-ZERO
+49223      0            Month
+49224      0            Day
+49225      0            Hour
+49226      0            Minute
+49227      0            Second
+49228      1            System Power State <-- NON-ZERO
+49229      0            Idle State
+49230      0            Idle Loadpower Threshold (W)
+49231      0            Clear Idle Count
+49232      0            Key Password (STR, 8 regs)
+49240      2            Network status <-- NON-ZERO
+49241      0            Ripple Control Enable
+49242      0            Trigger Signal
+49243      0            K1 Power Ratio (%)
+49244      0            K2 Power Ratio (%)
+49245      0            K3 Power Ratio (%)
+
+======================================================================
+SUMMARY - Non-zero registers:
+======================================================================
+  [30000] =    19793  (Model name (STR, 16 regs))
+  [30016] =    13131  (SN (STR, 16 regs))
+  [36001] =      539  (Master Version (U16))
+  [36002] =      788  (Slave Version (U16))
+  [36003] =      788  (Manager Version (U16))
+  [37002] =        1  (BMS1 Connect State (U16))
+  [37003] =      267  (BMS1 Master version (U16))
+  [37005] =    13131  (BMS1 Main SN (STR, 16 regs))
+  [37032] =        1  (BMS1 amount of slaves (U16))
+  [37033] =      267  (BMS1 Slave 1 version (U16))
+  [37097] =    13131  (BMS1 1-SN (STR, 16 regs))
+  [37609] =      366  (BMS1 Voltage (V, x10))
+  [37610] =        9  (BMS1 Current (A, x10))
+  [37611] =      438  (BMS1 Ambient Temp (°C, x10))
+  [37612] =       94  (BMS1 SoC (%))
+  [37617] =      307  (BMS1 Max Temp (°C, x10))
+  [37618] =      292  (BMS1 Min Temp (°C, x10))
+  [37619] =     3325  (BMS1 Max Cell Voltage (mV))
+  [37620] =     3317  (BMS1 Min Cell Voltage (mV))
+  [37624] =      100  (BMS1 SOH (%))
+  [37632] =      211  (BMS1 Remain Energy (Wh, x0.1))
+  [37633] =      566  (BMS1 FCC Capacity (Ah, x10))
+  [37635] =      211  (BMS1 Design Energy (Wh, x0.1))
+  [38801] =        1  (Meter1/CT1 Connect State)
+  [39002] =    19793  (Model name (STR, 16 regs))
+  [39018] =    13131  (SN (STR, 16 regs))
+  [39052] =        2  (Number of MPPTS)
+  [39063] =        4  (Status 1 (Bitfield16))
+  [39064] =        3  (reserve)
+  [39070] =      361  (PV1 voltage)
+  [39071] =      150  (PV1 current)
+  [39072] =      359  (PV2 voltage)
+  [39073] =      150  (PV2 current)
+  [39074] =      359  (PV3 voltage)
+  [39075] =      150  (PV3 current)
+  [39076] =      362  (PV4 voltage)
+  [39077] =      150  (PV4 current)
+  [39139] =     5000  (Grid frequency)
+  [39141] =      454  (internal temperature)
+  [39162] =    65535  ([Energy storage module 1] Charge and discharge power (I32, W))
+  [39168] =    65535  ([Meter collection] Active power (I32, W))
+  [39227] =      366  (Battery 1 Voltage)
+  [39230] =    65535  (Battery 1 Power (I32))
+  [39237] =    65535  (Battery Combined Power (I32))
+  [39272] =     5000  (INV Frequency R)
+  [39327] =      365  (MPPT1 Voltage)
+  [39328] =       30  (MPPT1 Current)
+  [39331] =      365  (MPPT2 Voltage)
+  [39332] =       29  (MPPT2 Current)
+  [46607] =      400  (Battery maximum charging current * (I16, A))
+  [46608] =      400  (Battery maximum discharge current * (I16, A))
+  [46609] =       10  (Minimum SoC * (%))
+  [46610] =      100  (Maximum SoC * (%))
+  [46611] =       10  (Minimum SoC OnGrid (%))
+  [46612] =        1  (EPS Frequency Select *)
+  [46618] =      400  (Import Current Limit (I16))
+  [46619] =      400  (Export Current Limit (I16))
+  [49079] =        7  (Grid standard code)
+  [49203] =        7  (Work mode)
+  [49222] =     2000  (Year)
+  [49228] =        1  (System Power State)
+  [49240] =        2  (Network status)
