@@ -1,21 +1,23 @@
 # Planning:
 
 Showen on the screen:
-| | | | |
-| --- | --- | --- | --- |
-| Wieviel wurden heute produziert? | Wieviel wurden heute verbraucht? | Wieviel wurde ins Stromnetz abgegeben? | Akkuladung |
+| | |
+| --- | --- |
+| Wieviel wurde verbraucht? | Akkuladung in Prozent |
+| Wieviel wurde ins Stromnetz abgegeben? | Wieviel wurde aus Stromnetz gezogen? |
 
 kWh -> float
-% -> int
-Watt -> int
+% -> float
 
 Datentypen:
-| | | | |
-| --- | --- | --- | --- |
-| kWh | kWh | kWh | % |
+| | |
+| --- | --- |
+|kWh|%|
+|kWh|kWh|
 
 Register:
 
-| | | | |
-| --- | --- | --- | --- |
-|39603 / 100.0|39631 / 100.0|39615 / 100.0|37612|
+| | |
+| --- | --- |
+| 39631(u32) / 100.0 | 37612(u16) |
+| 39615(u32) / 100.0 | 39619(u32) / 100.0 |
