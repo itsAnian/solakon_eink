@@ -1,10 +1,10 @@
+#include "Arduino.h"
 #include "config.h"
 #include "display_setup.h"
 #include "modbus_client.h"
 #include "widget.h"
 #include "wifi_setup.h"
 
-// Forward declarations
 void updateDisplay(float generated, float soc, float houseIn, float gridIn);
 
 void setup()
@@ -29,8 +29,9 @@ void loop()
     ModbusData data;
 
     if (readModbusData(data)) {
-        Serial.printf("Generated: %.2f kWh | Battery: %.0f%% | House: %.2f kWh | SOC: %.1f%% \n", data.generatedKwh, data.batteryPercent, data.houseKwh, data.socKwh);
-        updateDisplay(data.generatedKwh, data.batteryPercent, data.houseKwh, data.socKwh);
+        // Serial.printf("Generated: %.2f kWh | Battery: %.0f%% | House: %.2f kWh | SOC: %.1f%% \n", data.generatedKwh, data.batteryPercent, data.houseKwh, data.socKwh);
+        Serial.printf("Verbraucht: %.2f kWh | Batterie: %.0f%% | Abgegeben: %.2f kWh | Gezogen: %.2f%% \n", data.used, data.battery, data.distributed, data.pulled);
+        updateDisplay(data.used, data.battery, data.distributed, data.pulled);
     } else {
         Serial.println("Modbus read failed.");
     }
@@ -39,7 +40,7 @@ void loop()
     delay(30000);
 }
 
-void updateDisplay(float generated, float soc, float houseIn, float batteryPercent)
+void updateDisplay(float used, float battery, float distributed, float pulled)
 {
     GxEPD2_BW<GxEPD2_213_B74, GxEPD2_213_B74::HEIGHT>& disp = getDisplay();
 
@@ -52,12 +53,12 @@ void updateDisplay(float generated, float soc, float houseIn, float batteryPerce
 
     Widget widgets[2][2] = {
         {
-            Widget(generated, "kWh", "Generierter\nStrom", 0, 0, cellW, cellH),
-            Widget(soc, "%", "Ladezustand\nSpeicher", cellW, 0, cellW, cellH),
+            Widget(used, "kWh", "Verbrauchter\nStrom", 0, 0, cellW, cellH),
+            Widget(battery, "%", "Ladezustand\nSpeicher", cellW, 0, cellW, cellH),
         },
         {
-            Widget(houseIn, "kWh", "Ins Haus\neingespeist", 0, cellH, cellW, cellH),
-            Widget(batteryPercent, "kWh", "In Stromnetz\nabgegeben", cellW, cellH, cellW, cellH),
+            Widget(distributed, "kWh", "In Stromnetz\nabgegeben", 0, cellH, cellW, cellH),
+            Widget(pulled, "kWh", "Aus Stromnetz\ngezogen", cellW, cellH, cellW, cellH),
         },
     };
 
