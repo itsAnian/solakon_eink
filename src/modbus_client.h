@@ -72,33 +72,33 @@ inline bool readModbusData(ModbusData& out)
 
     uint16_t tid;
 
-    Serial.println("Frage Used ab...");
-    tid = _mb.readIreg(serverIP, 9630, bufUsed, 2, mbErrorCallback, 1);
+    Serial.println("Frage Used ab (Holding Register)...");
+    tid = _mb.readHreg(serverIP, 39603, bufUsed, 2, mbErrorCallback, 1);
     if (!modbusWait(tid)) {
         Serial.println("Timeout Used");
     }
-    delay(1000);
+    delay(500); // 500ms Pause für den WLAN-Stick
 
-    Serial.println("Frage Distributed ab...");
-    tid = _mb.readIreg(serverIP, 9614, bufDistributed, 2, mbErrorCallback, 1);
-    if (!modbusWait(tid)) {
-        Serial.println("Timeout Distributed");
-    }
-    delay(1000);
-
-    Serial.println("Frage Pulled ab...");
-    tid = _mb.readIreg(serverIP, 9618, bufPulled, 2, mbErrorCallback, 1);
-    if (!modbusWait(tid)) {
-        Serial.println("Timeout Pulled");
-    }
-    delay(1000);
-
-    Serial.println("Frage Battery ab...");
-    tid = _mb.readIreg(serverIP, 7611, &regBattery, 1, mbErrorCallback, 1);
+    Serial.println("Frage Battery ab (Holding Register)...");
+    tid = _mb.readHreg(serverIP, 37612, &regBattery, 1, mbErrorCallback, 1);
     if (!modbusWait(tid)) {
         Serial.println("Timeout Battery");
     }
-    delay(1000);
+    delay(500);
+
+    Serial.println("Frage Distributed ab (Holding Register)...");
+    tid = _mb.readHreg(serverIP, 39615, bufDistributed, 2, mbErrorCallback, 1);
+    if (!modbusWait(tid)) {
+        Serial.println("Timeout Distributed");
+    }
+    delay(500);
+
+    Serial.println("Frage Pulled ab (Holding Register)...");
+    tid = _mb.readHreg(serverIP, 39619, bufPulled, 2, mbErrorCallback, 1);
+    if (!modbusWait(tid)) {
+        Serial.println("Timeout Pulled");
+    }
+    delay(500);
 
     // 3. Korrekte Bit-Verschiebung: High Word (Index 0) << 16 | Low Word (Index 1)
     Serial.printf("bufUsed:%u %u\n", bufUsed[0], bufUsed[1]);
@@ -112,6 +112,8 @@ inline bool readModbusData(ModbusData& out)
     Serial.printf("  raw distributed: %u\n", rawDistributed);
     Serial.printf("  raw pulled:      %u\n", rawPulled);
     Serial.printf("  raw battery:     %u\n", regBattery);
+
+    rawUsed = rawUsed - rawDistributed;
 
     // Assemble results — U32 registers: factor 100 -> kWh
     out.used = rawUsed / 100.0f;
