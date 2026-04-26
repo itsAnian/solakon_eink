@@ -4,8 +4,13 @@
 #include "modbus_client.h"
 #include "widget.h"
 #include "wifi_setup.h"
+extern "C" {
+  #include "user_interface.h"
+}
 
 void updateDisplay(float generated, float soc, float houseIn, float gridIn);
+ModbusData data;
+static int refreshCount = 0;
 
 void setup()
 {
@@ -26,8 +31,6 @@ void setup()
 
 void loop()
 {
-    ModbusData data;
-
     if (readModbusData(data)) {
         // Serial.printf("Generated: %.2f kWh | Battery: %.0f%% | House: %.2f kWh | SOC: %.1f%% \n", data.generatedKwh, data.batteryPercent, data.houseKwh, data.socKwh);
         Serial.printf("Verbraucht: %.2f kWh | Batterie: %.0f%% | Abgegeben: %.2f kWh | Gezogen: %.2f%% \n", data.used, data.battery, data.distributed, data.pulled);
@@ -36,8 +39,28 @@ void loop()
         Serial.println("Modbus read failed.");
     }
 
-    // Poll every 30 seconds
-    delay(30000);
+    Serial.println("Schalte WLAN ab und gehe in den Light Sleep...");
+
+    WiFi.disconnect(true);
+    delay(1);
+    WiFi.mode(WIFI_OFF);
+    WiFi.forceSleepBegin();
+    delay(1);
+
+    wifi_set_sleep_type(LIGHT_SLEEP_T);
+
+    delay(1800000); 
+
+    Serial.println("\nAufgewacht! Starte WLAN neu...");
+    WiFi.forceSleepWake();
+    delay(1);
+    WiFi.mode(WIFI_STA);
+
+    if (!wifiSetup()) {
+        Serial.println("WLAN Reconnect fehlgeschlagen!");
+    } else {
+        Serial.println("WLAN wieder verbunden. Nächste Runde!");
+    }
 }
 
 void updateDisplay(float used, float battery, float distributed, float pulled)
@@ -68,5 +91,14 @@ void updateDisplay(float used, float battery, float distributed, float pulled)
         }
     }
 
-    disp.display(false); // full refresh
+    if (refreshCount % 10 == 0) {
+        Serial.println("Display: Full Refresh (Ghosting-Schutz)");
+        disp.display(false); // false = Full Refresh (mit Flackern)
+    } else {
+        Serial.println("Display: Partial Refresh");
+        disp.display(true);  // true = Partial Refresh (lautlos, nur Änderungen)
+    }
+
+    refreshCount++;
+    disp.hibernate();
 }
