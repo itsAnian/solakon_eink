@@ -75,16 +75,22 @@ inline bool readModbusData(ModbusData& out)
     uint16_t tid;
 
     Serial.println("Frage PV Today ab...");
-    tid = _mb.readHreg(serverIP, 39603, bufPvToday, 2, mbErrorCallback, 1); 
-    if (!modbusWait(tid)) { Serial.println("Timeout PV Today"); }
+    tid = _mb.readHreg(serverIP, 39603, bufPvToday, 2, mbErrorCallback, 1);
+    if (!modbusWait(tid)) {
+        Serial.println("Timeout PV Today");
+    }
 
     Serial.println("Frage Bat Discharge ab...");
-    tid = _mb.readHreg(serverIP, 39611, bufBatDischarge, 2, mbErrorCallback, 1); 
-    if (!modbusWait(tid)) { Serial.println("Timeout Bat Discharge"); }
+    tid = _mb.readHreg(serverIP, 39611, bufBatDischarge, 2, mbErrorCallback, 1);
+    if (!modbusWait(tid)) {
+        Serial.println("Timeout Bat Discharge");
+    }
 
     Serial.println("Frage Bat Charge ab...");
-    tid = _mb.readHreg(serverIP, 39607, bufBatCharge, 2, mbErrorCallback, 1); 
-    if (!modbusWait(tid)) { Serial.println("Timeout Bat Discharge"); }
+    tid = _mb.readHreg(serverIP, 39607, bufBatCharge, 2, mbErrorCallback, 1);
+    if (!modbusWait(tid)) {
+        Serial.println("Timeout Bat Discharge");
+    }
 
     Serial.println("Frage Battery ab (Holding Register)...");
     tid = _mb.readHreg(serverIP, 37612, &regBattery, 1, mbErrorCallback, 1);
