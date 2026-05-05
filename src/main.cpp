@@ -9,35 +9,29 @@ extern "C" {
 }
 #include <U8g2_for_Adafruit_GFX.h>
 
-void updateDisplay(float generated, float soc, float houseIn, float gridIn);
+void updateDisplay(ModbusData data, const char* error);
 ModbusData data;
 static int refreshCount = 0;
 
 void setup()
 {
     Serial.begin(115200);
-    Serial.println("\n\nBooting...");
 
     displayInit();
     displayClear();
-
-    Serial.println("Connecting to WiFi...");
-    if (!wifiSetup()) {
-        Serial.println("WiFi failed! Halting.");
-    }
-    Serial.println("WiFi connected.");
 }
 
 void loop()
 {
-    if (readModbusData(data)) {
-        Serial.printf("Verbraucht: %.2f kWh | Batterie: %.0f%% | Abgegeben: %.2f kWh | Gezogen: %.2f%% \n", data.used, data.battery, data.distributed, data.pulled);
-        updateDisplay(data.used, data.battery, data.distributed, data.pulled);
+    if (!wifiSetup()) {
+        updateDisplay(data, "WLAN fehlgeschlagen\nAusstecken - Einstecken - Warten");
     } else {
-        Serial.println("Modbus read failed.");
+        if (readModbusData(data)) {
+            updateDisplay(data, "");
+        } else {
+            updateDisplay(data, "Modbus fehlgeschlagen\nAusstecken - Einstecken - Warten");
+        }
     }
-
-    Serial.println("Schalte WLAN ab und gehe in den Light Sleep...");
 
     WiFi.disconnect(true);
     delay(1);
@@ -49,58 +43,53 @@ void loop()
 
     delay(1800000);
 
-    Serial.println("\nAufgewacht! Starte WLAN neu...");
     WiFi.forceSleepWake();
     delay(1);
     WiFi.mode(WIFI_STA);
-
-    if (!wifiSetup()) {
-        Serial.println("WLAN Reconnect fehlgeschlagen!");
-    } else {
-        Serial.println("WLAN wieder verbunden. Nächste Runde!");
-    }
 }
 
-void updateDisplay(float used, float battery, float distributed, float pulled)
+void updateDisplay(ModbusData data, const char* error)
 {
     GxEPD2_BW<GxEPD2_213_B74, GxEPD2_213_B74::HEIGHT>& disp = getDisplay();
 
     disp.setRotation(1);
 
-    int cellW = disp.width() / 2;
-    int cellH = disp.height() / 2;
-    const uint8_t* font_unit = u8g2_font_helvB14_tf;
-    Point offset_value_unit = Point { 5, 20 };
-    const uint8_t* font_text = u8g2_font_helvR08_tf;
-    Point offset_text = Point { 11, 35 };
     uint16_t color = GxEPD_BLACK;
-    Size size = Size { cellW, cellH };
-    Serial.println("Display dimensions: " + String(disp.width()) + "x" + String(disp.height()));
+    if (strcmp(error, "") == 0) {
+        int cellW = disp.width() / 2;
+        int cellH = disp.height() / 2;
+        const uint8_t* font_unit = u8g2_font_helvB14_tf;
+        Point offset_value_unit = Point { 5, 20 };
+        const uint8_t* font_text = u8g2_font_helvR08_tf;
+        Point offset_text = Point { 11, 35 };
+        Size size = Size { cellW, cellH };
+        Serial.println("Display dimensions: " + String(disp.width()) + "x" + String(disp.height()));
 
-    Widget widgets[2][2] = {
-        {
-            Widget(used, "kWh", font_unit, offset_value_unit, "Verbrauchter\nStrom", font_text, offset_text, color),
-            Widget(battery, "%", font_unit, offset_value_unit, "Verbrastand\nSpeicher", font_text, offset_text, color),
-        },
-        {
-            Widget(distributed, "kWh", font_unit, offset_value_unit, "In Stromnetz\nabgegeben", font_text, offset_text, color),
-            Widget(pulled, "kWh", font_unit, offset_value_unit, "Aus Stromnetz\ngezogen", font_text, offset_text, color),
-        },
-    };
+        Widget widgets[2][2] = {
+            {
+                Widget(data.used, "kWh", font_unit, offset_value_unit, "Verbrauchter\nStrom", font_text, offset_text, color),
+                Widget(data.battery, "%", font_unit, offset_value_unit, "Verbrastand\nSpeicher", font_text, offset_text, color),
+            },
+            {
+                Widget(data.distributed, "kWh", font_unit, offset_value_unit, "In Stromnetz\nabgegeben", font_text, offset_text, color),
+                Widget(data.pulled, "kWh", font_unit, offset_value_unit, "Aus Stromnetz\ngezogen", font_text, offset_text, color),
+            },
+        };
 
-    for (int i = 0; i < 2; i++) {
-        for (int ii = 0; ii < 2; ii++) {
-            widgets[i][ii].setPoint({ cellW * ii, cellH * i });
-            widgets[i][ii].setSize(size);
-            widgets[i][ii].draw(disp);
+        for (int i = 0; i < 2; i++) {
+            for (int ii = 0; ii < 2; ii++) {
+                widgets[i][ii].setPoint({ cellW * ii, cellH * i });
+                widgets[i][ii].setSize(size);
+                widgets[i][ii].draw(disp);
+            }
         }
+    } else {
+        Widget(-1, "ERROR:", u8g2_font_courB18_tf, Point { 10, 25 }, error, u8g2_font_t0_13b_tf, Point { 10, 45 }, color, Point { 0, 0 }, Size { disp.width(), disp.height() }).draw(disp);
     }
 
     if (refreshCount % 10 == 0) {
-        Serial.println("Display: Full Refresh (Ghosting-Schutz)");
         disp.display(false);
     } else {
-        Serial.println("Display: Partial Refresh");
         disp.display(true);
     }
 
